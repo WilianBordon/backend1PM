@@ -40,6 +40,7 @@ class ContaControllerTest {
         conta.setEmail("guilherme@email.com");
         conta.setSenha("senha123");
         conta.setTelefone("45999999999");
+        conta.setRole("ADMIN");
         return conta;
     }
 
@@ -48,7 +49,8 @@ class ContaControllerTest {
                 "Guilherme",
                 "guilherme@email.com",
                 "senha123",
-                "45999999999"
+                "45999999999",
+                "ADMIN"
         );
     }
 
@@ -133,7 +135,8 @@ class ContaControllerTest {
                 "Guilherme Atualizado",
                 "guilherme@email.com",
                 "senha123",
-                "45999999999"
+                "45999999999",
+                "ADMIN"
         );
 
         mockMvc.perform(put("/contas/1")

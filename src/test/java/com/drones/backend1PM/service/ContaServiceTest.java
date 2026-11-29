@@ -12,18 +12,23 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.anyString;
 
 @ExtendWith(MockitoExtension.class)
 class ContaServiceTest {
 
     @Mock
     private ContaRepository contaRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
 
     @InjectMocks
     private ContaService contaService;
@@ -38,6 +43,9 @@ class ContaServiceTest {
         conta.setEmail("joao@email.com");
         conta.setSenha("senhaTeste");
         conta.setTelefone("45999999999");
+
+        when(passwordEncoder.encode(anyString()))
+                .thenAnswer(invocation -> invocation.getArgument(0));
     }
 
 
@@ -211,7 +219,7 @@ class ContaServiceTest {
             String senha,
             String telefone
     ) {
-        return new ContaRequest(nome, email, senha, telefone);
+        return new ContaRequest(nome, email, senha, telefone, "USER");
     }
 }
 
