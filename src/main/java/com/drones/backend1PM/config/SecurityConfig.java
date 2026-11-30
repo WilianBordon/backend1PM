@@ -35,6 +35,10 @@ public class SecurityConfig  {
 		.authorizeHttpRequests((requests) -> requests
 				.requestMatchers("/api/login").permitAll()
 				.requestMatchers("/api/register").permitAll()
+				.requestMatchers(HttpMethod.POST, "/categorias/**", "/subcategorias/**", "/banners/**").hasAuthority("ADMIN")
+				.requestMatchers(HttpMethod.PUT, "/categorias/**", "/subcategorias/**", "/banners/**").hasAuthority("ADMIN")
+				.requestMatchers(HttpMethod.DELETE, "/categorias/**", "/subcategorias/**", "/banners/**", "/pedidos/**").hasAuthority("ADMIN")
+				.requestMatchers(HttpMethod.GET, "/pedidos/**").hasAuthority("ADMIN")
 				.anyRequest().authenticated())
 		.authenticationProvider(authenticationProvider)
 		.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
