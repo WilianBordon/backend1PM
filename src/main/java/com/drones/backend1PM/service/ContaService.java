@@ -1,6 +1,7 @@
 package com.drones.backend1PM.service;
 
 import com.drones.backend1PM.dto.ContaRequest;
+import com.drones.backend1PM.dto.CadastroRequest;
 import com.drones.backend1PM.entity.Conta;
 import com.drones.backend1PM.repository.ContaRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,23 @@ public class ContaService {
         conta.setSenha(passwordEncoder.encode(request.senha()));
         conta.setTelefone(request.telefone());
         conta.setRole(request.role());
+        return contaRepository.save(conta);
+    }
+
+    public Conta registrar(CadastroRequest request) {
+        if (contaRepository.findByNome(request.nome()).isPresent()) {
+            throw new IllegalArgumentException("Nome de usuário já cadastrado");
+        }
+        if (contaRepository.findByEmail(request.email()).isPresent()) {
+            throw new IllegalArgumentException("Email já cadastrado");
+        }
+
+        Conta conta = new Conta();
+        conta.setNome(request.nome());
+        conta.setEmail(request.email());
+        conta.setSenha(passwordEncoder.encode(request.senha()));
+        conta.setTelefone(request.telefone());
+        conta.setRole("USER");
         return contaRepository.save(conta);
     }
 
